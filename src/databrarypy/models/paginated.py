@@ -24,5 +24,5 @@ class Page(BaseModel, Generic[T]):
 
     model_config = {
         "populate_by_name": True,
-        "extra": "forbid",
+        "extra": "ignore",
     }

@@ -38,7 +38,7 @@ class VolumePreview(BaseModel):
     owner_institution: Institution | None = None
     access_level: str | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class VolumeListItem(BaseModel):
@@ -58,7 +58,7 @@ class VolumeListItem(BaseModel):
     thumbnail: File | None = None
     is_custom_collection: bool = False
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class VolumeDetail(VolumePreview):
@@ -90,7 +90,7 @@ class VolumeDetail(VolumePreview):
     source_volumes: list[dict[str, Any]] = Field(default_factory=list)
     thumbnail: File | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class VolumeCollaborator(BaseModel):
@@ -109,4 +109,4 @@ class VolumeCollaborator(BaseModel):
         default=None,
     )
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}

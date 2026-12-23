@@ -19,7 +19,7 @@ class UserSearchResult(BaseModel):
     has_avatar: bool
     score: float
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class InstitutionSearchResult(BaseModel):
@@ -31,7 +31,7 @@ class InstitutionSearchResult(BaseModel):
     has_avatar: bool
     score: float
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class VolumeOwner(BaseModel):
@@ -42,7 +42,7 @@ class VolumeOwner(BaseModel):
     institution_id: int
     institution_name: str
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class VolumeSearchResult(BaseModel):
@@ -57,4 +57,4 @@ class VolumeSearchResult(BaseModel):
     sharing_level: str
     score: float
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}

@@ -20,7 +20,7 @@ class Format(BaseModel):
     name: str
     extensions: list[str] = Field(default_factory=list)
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class GroupedFormats(RootModel[dict[str, list[Format]]]):

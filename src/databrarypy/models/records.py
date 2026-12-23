@@ -25,7 +25,7 @@ class Age(BaseModel):
     is_estimated: bool | None = None
     is_blurred: bool | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class Record(BaseModel):
@@ -41,7 +41,7 @@ class Record(BaseModel):
     default_sessions: list[dict[str, Any]] = Field(default_factory=list)
     record_source_kind: str | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 # ---------------------------------------------------------------------------
@@ -57,7 +57,7 @@ class BirthdayInput(BaseModel):
     day: int | None = None
     is_estimated: bool | None = None
 
-    model_config = {"extra": "forbid"}
+    model_config = {"extra": "ignore"}
 
 
 class AgeInput(BaseModel):
@@ -67,7 +67,7 @@ class AgeInput(BaseModel):
     months: int = 0
     days: int = 0
 
-    model_config = {"extra": "forbid"}
+    model_config = {"extra": "ignore"}
 
 
 class ParticipantInput(BaseModel):
@@ -79,7 +79,7 @@ class ParticipantInput(BaseModel):
     birthday: BirthdayInput | None = None
     age: AgeInput | None = None
 
-    model_config = {"extra": "forbid"}
+    model_config = {"extra": "ignore"}
 
 
 class DateMeasureValue(BaseModel):
@@ -90,4 +90,4 @@ class DateMeasureValue(BaseModel):
     day: int | None = None
     is_estimated: bool | None = None
 
-    model_config = {"extra": "forbid"}
+    model_config = {"extra": "ignore"}

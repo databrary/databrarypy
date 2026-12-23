@@ -18,7 +18,7 @@ class UploaderRef(BaseModel):
     first_name: str | None = None
     last_name: str | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class SlimFile(BaseModel):
@@ -29,7 +29,7 @@ class SlimFile(BaseModel):
     format: dict[str, Any]
     sha1: str | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class FileWrite(BaseModel):
@@ -46,7 +46,7 @@ class FileWrite(BaseModel):
     date_precision: str | None = None
     is_estimated: bool | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
     def to_patch_payload(self) -> dict[str, Any]:
         """Serialize for PATCH: only keys with non-None values.
@@ -86,4 +86,4 @@ class File(BaseModel):
     is_added_file: bool | None = None
     link_kind: str | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}

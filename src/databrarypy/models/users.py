@@ -37,7 +37,7 @@ class UserSlim(BaseModel):
 
     model_config = {
         "populate_by_name": True,
-        "extra": "forbid",
+        "extra": "ignore",
     }
 
 
@@ -67,7 +67,7 @@ class UserPublic(UserSlim):
 
     model_config = {
         "populate_by_name": True,
-        "extra": "forbid",
+        "extra": "ignore",
     }
 
 
@@ -82,5 +82,5 @@ class UserSelf(UserPublic):
 
     model_config = {
         "populate_by_name": True,
-        "extra": "forbid",
+        "extra": "ignore",
     }

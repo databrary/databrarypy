@@ -9,7 +9,7 @@ class WhoAmI(BaseModel):
     """Represents the response from /oauth2/test/.
 
     Supports both camelCase (server) and snake_case (client-normalized) inputs.
-    Unknown fields are forbidden.
+    Unknown fields are ignored.
     """
 
     auth_method: str = Field(alias="authMethod")
@@ -18,5 +18,5 @@ class WhoAmI(BaseModel):
     path: str = Field(alias="path")
     model_config = {
         "populate_by_name": True,
-        "extra": "forbid",
+        "extra": "ignore",
     }

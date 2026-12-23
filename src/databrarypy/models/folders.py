@@ -13,7 +13,7 @@ class FolderDuplicateFileCheckItem(BaseModel):
     filename: str
     exists: bool
 
-    model_config = {"extra": "forbid"}
+    model_config = {"extra": "ignore"}
 
 
 class Folder(BaseModel):
@@ -32,7 +32,7 @@ class Folder(BaseModel):
     contains_different_release_levels: bool
     source_info: dict[str, Any] | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class FolderMutation(BaseModel):
