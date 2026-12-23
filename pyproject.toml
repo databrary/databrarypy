@@ -24,6 +24,14 @@ commitizen = ">=3.29"
 pdoc = ">=14"
 python-semantic-release = ">=9.0"
 
+# Keep CI helpers in the same lock as the development tools.
+[tool.poetry.group.ci-security]
+optional = true
+
+[tool.poetry.group.ci-security.dependencies]
+pyyaml = "*"
+yamllint = "^1.38.0"
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"
