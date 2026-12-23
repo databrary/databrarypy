@@ -2,9 +2,12 @@ repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.10
     hooks:
+      # .github/security mirrors the databraryr copy and is outside CI's lint scope.
       - id: ruff
         args: [--fix]
+        exclude: ^\.github/security/
       - id: ruff-format
+        exclude: ^\.github/security/
 
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v2.4.0
