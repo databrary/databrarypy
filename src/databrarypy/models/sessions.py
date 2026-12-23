@@ -15,7 +15,7 @@ class SessionDuplicateFileCheckItem(BaseModel):
     filename: str
     exists: bool
 
-    model_config = {"extra": "forbid"}
+    model_config = {"extra": "ignore"}
 
 
 class SessionDate(BaseModel):
@@ -26,7 +26,7 @@ class SessionDate(BaseModel):
     day: int | None = None
     is_estimated: bool | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class Session(BaseModel):
@@ -56,7 +56,7 @@ class Session(BaseModel):
     file_records: list[Record] = Field(default_factory=list)
     source_info: dict[str, Any] | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class SessionMutation(BaseModel):

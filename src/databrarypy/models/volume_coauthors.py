@@ -23,4 +23,4 @@ class VolumeCoauthor(BaseModel):
     updated_at: datetime
     deleted_at: datetime | None = None
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}

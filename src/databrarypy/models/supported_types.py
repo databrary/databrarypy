@@ -17,7 +17,7 @@ class SupportedFileType(BaseModel):
     mimetype: str
     extensions: list[str] = Field(default_factory=list)
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
 
 
 class SupportedFileTypes(BaseModel):
@@ -25,4 +25,4 @@ class SupportedFileTypes(BaseModel):
 
     items: list[SupportedFileType] = Field(default_factory=list)
 
-    model_config = {"populate_by_name": True, "extra": "forbid"}
+    model_config = {"populate_by_name": True, "extra": "ignore"}
