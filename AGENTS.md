@@ -85,6 +85,8 @@ make docs           # generate pdoc API docs into ./docs
 - **Unit tests** (`tests/unit/`) run offline with mocked transport and are the CI gate — keep them fast and deterministic. New behavior needs unit coverage to stay above the 80% threshold.
 - **Integration tests** (`tests/integration/`) are marked `@pytest.mark.staging` and hit a **real API**; `make test` deselects them by default. Run them deliberately with `make test-integration` and valid staging credentials. They create/rename/delete real resources, so treat them as outward-facing.
 - CI (`.github/workflows/ci.yml`) runs lint + format check + mypy + unit coverage on Python 3.12 and 3.13, then auto-releases on push to `main`/`staging`.
+- Branches flow `development` → `staging` → `main`. Open PRs against `development`; Dependabot does too.
+- `security.yml` runs the workflow supply-chain policy check and the Gitleaks secret scan. Its tooling lives in `.github/security/` (see the README there). The ruff pre-commit hooks skip that directory on purpose: it is kept identical to the copy in `databraryr`, and CI lints only `src/` and `tests/`.
 
 ## Key References
 
